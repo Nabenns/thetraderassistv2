@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temprole V2 - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> TheTrader Assist V.1.2</h1>
+                <p>© Benss TheTrader</p>
+            </div>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalGuilds">0</h3>
+                    <p>Total Guilds</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="activeRoles">0</h3>
+                    <p>Active Roles</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="expiredRoles">0</h3>
+                    <p>Expired Roles</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Guild Selection -->
+            <section class="guild-section">
+                <h2><i class="fas fa-server"></i> Select Guild</h2>
+                <div class="guild-selector">
+                    <select id="guildSelect" class="guild-dropdown">
+                        <option value="">Choose a guild...</option>
+                    </select>
+                    <button id="refreshGuilds" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </section>
+
+            <!-- Add Role Form -->
+            <section class="add-role-section">
+                <h2><i class="fas fa-plus-circle"></i> Add Temporary Role</h2>
+                <form id="addRoleForm" class="role-form">
+                    <div class="form-group">
+                        <label for="memberSelect">Select Member:</label>
+                        <div class="search-container">
+                            <input type="text" id="memberSearch" class="search-input" placeholder="Search members...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                        <select id="memberSelect" name="memberSelect" class="member-dropdown" required>
+                            <option value="">Choose a member...</option>
+                        </select>
+                        <button type="button" id="refreshMembers" class="btn btn-secondary btn-small">
+                            <i class="fas fa-sync-alt"></i> Refresh Members
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label for="roleSelect">Select Role:</label>
+                        <select id="roleSelect" name="roleSelect" class="role-dropdown" required>
+                            <option value="">Choose a role...</option>
+                        </select>
+                        <button type="button" id="refreshRoles" class="btn btn-secondary btn-small">
+                            <i class="fas fa-sync-alt"></i> Refresh Roles
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration:</label>
+                        <div class="duration-container">
+                            <select id="duration" name="duration" class="duration-dropdown" required>
+                                <option value="">Choose duration...</option>
+                                <option value="30m">30 minutes</option>
+                                <option value="1h">1 hour</option>
+                                <option value="2h">2 hours</option>
+                                <option value="6h">6 hours</option>
+                                <option value="12h">12 hours</option>
+                                <option value="1d">1 day</option>
+                                <option value="3d">3 days</option>
+                                <option value="7d">7 days</option>
+                                <option value="14d">14 days</option>
+                                <option value="30d">30 days</option>
+                                <option value="custom">Custom duration...</option>
+                            </select>
+                            <div id="customDurationContainer" class="custom-duration-container" style="display: none;">
+                                <input type="text" id="customDuration" class="custom-duration-input" placeholder="e.g., 2h, 45m, 3d">
+                                <small class="duration-help">Format: 1d (days), 2h (hours), 30m (minutes)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addedBy">Added By:</label>
+                        <input type="text" id="addedBy" name="addedBy" placeholder="Admin#1234" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Role
+                    </button>
+                </form>
+            </section>
+
+            <!-- Active Roles List -->
+            <section class="roles-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Active Roles</h2>
+                    <button id="refreshRoles" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div id="rolesList" class="roles-list">
+                    <div class="no-data">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Select a guild to view active roles</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Role Statistics -->
+            <section class="stats-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Role Statistics</h2>
+                    <button id="refreshStats" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                <div id="roleStats" class="stats-list">
+                    <div class="no-data">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Select a guild to view role statistics</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Benss TheTrader - Temprole V2 Dashboard</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
